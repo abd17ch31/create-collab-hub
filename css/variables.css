@@ -1,0 +1,128 @@
+/**
+ * Creator Collab Hub - Design Tokens
+ * Single source of truth for colors, spacing, typography, and z-index
+ */
+
+:root {
+  /* ===== Colors ===== */
+  --color-bg-primary: #0a0a0f;
+  --color-bg-secondary: #12121a;
+  --color-bg-tertiary: #1a1a24;
+  --color-bg-card: rgba(26, 26, 36, 0.6);
+  --color-bg-glass: rgba(255, 255, 255, 0.03);
+  --color-bg-glass-border: rgba(255, 255, 255, 0.08);
+  --color-bg-glass-hover: rgba(255, 255, 255, 0.08);
+
+  --color-text-primary: #f0f0f5;
+  --color-text-secondary: #a0a0b0;
+  --color-text-muted: #6b6b7b;
+
+  --color-accent-primary: #00f5d4;
+  --color-accent-secondary: #7b2cbf;
+  --color-accent-tertiary: #f72585;
+  --color-accent-glow: rgba(0, 245, 212, 0.4);
+  --color-accent-glow-pink: rgba(247, 37, 133, 0.3);
+
+  --color-success: #00f5a0;
+  --color-warning: #ffd60a;
+  --color-error: #ff6b6b;
+
+  /* Legacy aliases for gradual migration */
+  --bg-primary: var(--color-bg-primary);
+  --bg-secondary: var(--color-bg-secondary);
+  --bg-tertiary: var(--color-bg-tertiary);
+  --bg-card: var(--color-bg-card);
+  --bg-glass: var(--color-bg-glass);
+  --bg-glass-border: var(--color-bg-glass-border);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --accent-primary: var(--color-accent-primary);
+  --accent-secondary: var(--color-accent-secondary);
+  --accent-tertiary: var(--color-accent-tertiary);
+  --accent-glow: var(--color-accent-glow);
+  --success: var(--color-success);
+  --warning: var(--color-warning);
+  --error: var(--color-error);
+
+  /* Gradients */
+  --gradient-primary: linear-gradient(135deg, #00f5d4 0%, #7b2cbf 100%);
+  --gradient-accent: linear-gradient(135deg, #7b2cbf 0%, #f72585 100%);
+
+  /* ===== Spacing Scale (rem) ===== */
+  --space-2: 0.125rem;
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-10: 0.625rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-40: 2.5rem;
+  --space-48: 3rem;
+  --space-60: 3.75rem;
+  --space-80: 5rem;
+  --space-120: 7.5rem;
+
+  /* ===== Typography Scale ===== */
+  --font-family-heading: "Sora", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-family-body: "Inter", "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 1.75rem;
+  --font-size-4xl: 2rem;
+  --font-size-5xl: 2.5rem;
+  --font-size-6xl: 3rem;
+  --font-size-hero: clamp(2rem, 5vw, 4rem);
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.2;
+  --line-height-snug: 1.375;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.625;
+
+  --letter-spacing-tight: -0.02em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.025em;
+
+  /* ===== Border Radius ===== */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 9999px;
+
+  /* ===== Shadows ===== */
+  --shadow-glow: 0 0 40px var(--color-accent-glow);
+  --shadow-glow-sm: 0 0 30px var(--color-accent-glow);
+  --shadow-modal: 0 25px 50px rgba(0, 0, 0, 0.3);
+  --shadow-toast: 0 10px 40px rgba(0, 0, 0, 0.3);
+
+  /* ===== Transitions ===== */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+
+  /* ===== Z-Index Scale ===== */
+  --z-base: 0;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-toast: 600;
+  --z-overlay: 9999;
+
+  /* Touch target minimum (accessibility) */
+  --touch-target-min: 44px;
+}

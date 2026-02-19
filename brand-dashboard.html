@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brand Dashboard - Creator Collab Hub</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    
+    <nav class="dashboard-nav">
+        <a href="index.html" class="logo">
+            <i class="logo-icon fa-solid fa-diamond" aria-hidden="true"></i>
+            Creator Collab Hub
+        </a>
+        <div class="nav-user">
+            <span class="user-name" id="brand-name">Brand</span>
+            <button class="btn btn-ghost btn-sm" id="logout-btn">Log Out</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-main brand-dashboard">
+        <aside class="dashboard-sidebar">
+            <nav class="sidebar-nav">
+                <a href="#" class="sidebar-link active" data-section="overview">
+                    <i class="nav-icon fa-solid fa-chart-pie" aria-hidden="true"></i>
+                    Analytics
+                </a>
+                <a href="#" class="sidebar-link" data-section="campaigns">
+                    <i class="nav-icon fa-solid fa-list" aria-hidden="true"></i>
+                    My Campaigns
+                </a>
+                <a href="#" class="sidebar-link" data-section="create">
+                    <i class="nav-icon fa-solid fa-plus" aria-hidden="true"></i>
+                    Create Campaign
+                </a>
+            </nav>
+        </aside>
+
+        <div class="dashboard-content">
+            <section id="section-overview" class="dashboard-section active">
+                <h1 class="page-title">Dashboard Analytics</h1>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card glass-card">
+                        <div class="analytics-header">
+                            <span class="analytics-icon"><i class="fa-solid fa-list" aria-hidden="true"></i></span>
+                            <span class="analytics-trend up">+12%</span>
+                        </div>
+                        <div class="analytics-value" data-target="8">0</div>
+                        <div class="analytics-label">Active Campaigns</div>
+                    </div>
+                    <div class="analytics-card glass-card">
+                        <div class="analytics-header">
+                            <span class="analytics-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span>
+                            <span class="analytics-trend up">+24%</span>
+                        </div>
+                        <div class="analytics-value" data-target="156">0</div>
+                        <div class="analytics-label">Total Applicants</div>
+                    </div>
+                    <div class="analytics-card glass-card">
+                        <div class="analytics-header">
+                            <span class="analytics-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                            <span class="analytics-trend up">+8%</span>
+                        </div>
+                        <div class="analytics-value" data-target="42">0</div>
+                        <div class="analytics-label">Accepted</div>
+                    </div>
+                </div>
+
+                <div class="recent-activity glass-card">
+                    <h2>Recent Activity</h2>
+                    <div class="activity-list" id="activity-list">
+                        <div class="activity-item">
+                            <span class="activity-icon"><i class="fa-solid fa-pen" aria-hidden="true"></i></span>
+                            <span>New application for "Summer Fashion Launch"</span>
+                            <span class="activity-time">2 min ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                            <span>Accepted @creator_jane for "Tech Review"</span>
+                            <span class="activity-time">1 hour ago</span>
+                        </div>
+                        <div class="activity-item">
+                            <span class="activity-icon"><i class="fa-solid fa-list" aria-hidden="true"></i></span>
+                            <span>Campaign "Beauty Essentials" launched</span>
+                            <span class="activity-time">3 hours ago</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-campaigns" class="dashboard-section">
+                <h1 class="page-title">My Campaigns</h1>
+                <div class="brand-campaigns-list" id="brand-campaigns-list">
+                    <div class="skeleton-grid" id="brand-campaigns-skeleton">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                    <div class="campaigns-grid hidden" id="brand-campaigns-grid"></div>
+                </div>
+            </section>
+
+            <section id="section-create" class="dashboard-section">
+                <h1 class="page-title">Create New Campaign</h1>
+                <div class="create-campaign-form glass-card">
+                    <form id="create-campaign-form">
+                        <div class="form-row">
+                            <div class="input-group">
+                                <input type="text" id="campaign-title" name="title" required placeholder=" ">
+                                <label for="campaign-title">Campaign Title</label>
+                                <span class="input-border"></span>
+                            </div>
+                            <div class="input-group">
+                                <select id="campaign-category" name="category" required>
+                                    <option value="">Select category</option>
+                                    <option value="fashion">Fashion</option>
+                                    <option value="tech">Tech</option>
+                                    <option value="lifestyle">Lifestyle</option>
+                                    <option value="beauty">Beauty</option>
+                                    <option value="fitness">Fitness</option>
+                                </select>
+                                <label for="campaign-category">Category</label>
+                                <span class="input-border"></span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <textarea id="campaign-description" name="description" required placeholder=" " rows="4"></textarea>
+                            <label for="campaign-description">Campaign Description</label>
+                            <span class="input-border"></span>
+                        </div>
+                        <div class="form-row">
+                            <div class="input-group">
+                                <input type="text" id="campaign-budget" name="budget" placeholder=" " required>
+                                <label for="campaign-budget">Budget (e.g. $500-1000)</label>
+                                <span class="input-border"></span>
+                            </div>
+                            <div class="input-group">
+                                <input type="date" id="campaign-deadline" name="deadline" required>
+                                <label for="campaign-deadline">Application Deadline</label>
+                                <span class="input-border"></span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <input type="number" id="campaign-slots" name="slots" placeholder=" " min="1" value="5" required>
+                            <label for="campaign-slots">Creator Slots</label>
+                            <span class="input-border"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-glow">
+                            <span class="btn-text">Create Campaign</span>
+                            <span class="btn-ripple"></span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Applicants Modal -->
+            <div class="modal-overlay hidden" id="applicants-modal">
+                <div class="modal modal-lg glass-card">
+                    <div class="modal-header">
+                        <h2>Applicants</h2>
+                        <button class="modal-close" aria-label="Close">&times;</button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="applicants-header" id="applicants-campaign-title"></div>
+                        <div class="applicants-list" id="applicants-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="toast-container"></div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/campaigns.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/ui-effects.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!isAuthenticated() || getCurrentUser().role !== 'brand') {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            const user = getCurrentUser();
+            document.getElementById('brand-name').textContent = user.name;
+            
+            initBrandDashboard();
+            initCreateCampaign();
+            initApplicantsModal();
+            initLogout();
+            initRippleEffects();
+        });
+    </script>
+</body>
+</html>
